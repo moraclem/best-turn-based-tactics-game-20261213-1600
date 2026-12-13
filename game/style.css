@@ -1,0 +1,158 @@
+/* Sluicewardens shell: canal-teal board, brass panels, readable at thumbnail size. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: radial-gradient(1200px 700px at 30% -10%, #16404d 0%, #0a2530 55%, #06161d 100%);
+  color: #eef6f2;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: linear-gradient(#f4c95d, #d99a2b); color: #2a1c05;
+  border: 2px solid #7a5510; border-radius: 8px; padding: 6px 12px;
+}
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: .45; cursor: default; }
+button.armed { background: linear-gradient(#ff9d5c, #e05f2a); color: #fff7ea; border-color: #7c2d10; }
+
+#topbar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 5px 14px; background: rgba(4, 26, 34, .88);
+  border-bottom: 3px solid #c9973f;
+}
+#brand { display: flex; align-items: center; gap: 12px; min-width: 284px; }
+#brand-mark {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background:
+    radial-gradient(circle at 50% 50%, #0a2530 0 26%, transparent 27%),
+    conic-gradient(#e8b64c 0 12%, #14606e 12% 25%, #e8b64c 25% 37%, #14606e 37% 50%,
+      #e8b64c 50% 62%, #14606e 62% 75%, #e8b64c 75% 87%, #14606e 87% 100%);
+  border: 3px solid #e8b64c;
+}
+#brand h1 { margin: 0; font-size: 24px; letter-spacing: 2.5px; color: #ffd97a; line-height: 1; }
+#brand p { margin: 2px 0 0; font-size: 12px; color: #a8d8d2; white-space: nowrap; }
+#mission-banner { flex: 1; min-width: 0; text-align: center; }
+#mission-name { display: block; font-size: 18px; color: #fff3d6; letter-spacing: .4px; }
+#objective-line {
+  display: block; font-size: 13px; color: #9fe3d8; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#top-actions { display: flex; gap: 8px; }
+
+#turn-strip-wrap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 14px; background: rgba(8, 38, 48, .92);
+  border-bottom: 1px solid #2b6a74;
+}
+#round-label { font-weight: 800; color: #ffd97a; white-space: nowrap; font-size: 15px; }
+#phase-label { font-weight: 800; color: #9fe3d8; white-space: nowrap; font-size: 15px; }
+#turn-strip {
+  display: flex; gap: 6px; list-style: none; margin: 0; padding: 0;
+  flex: 1; overflow: hidden; align-items: center;
+}
+#turn-strip li {
+  display: flex; align-items: center; gap: 5px; white-space: nowrap;
+  padding: 3px 9px 3px 4px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  background: #123845; border: 2px solid #2b6a74; color: #cfe9e4;
+}
+#turn-strip li .pip {
+  width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+  font-size: 11px; color: #08181f; border: 2px solid rgba(255,255,255,.75);
+}
+#turn-strip li.enemy { background: #43231c; border-color: #8a4a34; color: #f3d3c4; }
+#turn-strip li.active { outline: 3px solid #ffd97a; background: #1d5a63; color: #ffffff; transform: scale(1.06); }
+#turn-strip li.done { opacity: .38; }
+#turn-strip li.dead { opacity: .22; text-decoration: line-through; }
+
+#layout { display: flex; gap: 12px; padding: 9px 12px 4px; align-items: flex-start; flex-wrap: nowrap; }
+#board-wrap { position: relative; flex: none; }
+#board {
+  display: block; width: 840px; height: 600px; max-width: 100%;
+  border: 4px solid #c9973f; border-radius: 10px;
+  box-shadow: 0 14px 44px rgba(0,0,0,.55), inset 0 0 0 2px #06222b;
+  background: #0d3340; cursor: pointer;
+}
+#board-toast {
+  position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+  background: rgba(6, 28, 36, .94); color: #ffe9ad; border: 2px solid #e8b64c;
+  padding: 8px 18px; border-radius: 999px; font-size: 18px; font-weight: 800;
+  pointer-events: none; white-space: nowrap;
+}
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(4, 22, 29, .62); border-radius: 10px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+.overlay-card {
+  width: min(640px, 92%); max-height: 94%; overflow: auto;
+  background: linear-gradient(rgba(18,61,74,.97), rgba(10,42,53,.97)); border: 3px solid #e8b64c;
+  border-radius: 16px; padding: 17px 24px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.overlay-card h2 { margin: 0 0 6px; font-size: 36px; letter-spacing: 1.5px; color: #ffd97a; }
+.overlay-card h3 { margin: 16px 0 8px; color: #9fe3d8; font-size: 17px; text-align: left; }
+.overlay-card p { font-size: 15.5px; line-height: 1.45; color: #e6f3ef; }
+.overlay-card .stars { font-size: 34px; color: #ffd97a; letter-spacing: 8px; margin: 4px 0; }
+.overlay-card .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+.mission-card {
+  background: #0d3340; border: 2px solid #2b6a74; border-radius: 12px; padding: 12px 14px;
+}
+.mission-card b { color: #ffe9ad; font-size: 16px; }
+.mission-card span { display: block; color: #b9dcd6; font-size: 13px; margin: 4px 0 8px; line-height: 1.4; }
+.roster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.roster-card { background: #0d3340; border: 2px solid #2b6a74; border-radius: 10px; padding: 8px; font-size: 12.5px; }
+.roster-card b { display: block; font-size: 14px; color: #fff3d6; }
+.help-table { text-align: left; font-size: 14.5px; line-height: 1.55; }
+.help-table b { color: #ffd97a; }
+
+#sidebar { width: 388px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.panel {
+  background: linear-gradient(#113844, #0b2b36); border: 2px solid #2b6a74;
+  border-radius: 12px; padding: 8px 13px 10px;
+}
+.panel h2 {
+  margin: 0 0 7px; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: #ffd97a;
+}
+#unit-title { font-size: 20px; letter-spacing: 0; text-transform: none; color: #ffffff; margin-bottom: 3px; }
+#unit-body, #forecast-body, #terrain-body { font-size: 13.8px; line-height: 1.4; color: #e2f0ec; }
+.stat-line { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0; font-weight: 700; }
+.hp-bar { height: 13px; background: #3a1512; border: 1px solid #000; border-radius: 7px; overflow: hidden; margin: 5px 0; }
+.hp-fill { height: 100%; background: linear-gradient(90deg, #57d977, #b7e26b); }
+.hp-fill.enemy { background: linear-gradient(90deg, #e05f2a, #f4a259); }
+.tag {
+  display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: #1d5a63; border: 1px solid #57b8a5; color: #d9fff4; margin: 2px 3px 2px 0;
+}
+.tag.bad { background: #5c2718; border-color: #e08a5c; color: #ffe2d1; }
+.tag.gold { background: #6b4d10; border-color: #e8b64c; color: #fff0c4; }
+#action-row { display: flex; gap: 8px; margin-top: 10px; }
+#action-row button { flex: 1; padding: 9px 6px; font-size: 15px; }
+#action-hint { margin: 8px 0 0; font-size: 12.5px; color: #a8d8d2; }
+.forecast-head { font-size: 17px; font-weight: 800; color: #fff3d6; }
+.forecast-big { display: flex; gap: 14px; margin: 7px 0; }
+.forecast-big div { background: #08222b; border: 2px solid #2b6a74; border-radius: 10px; padding: 6px 12px; text-align: center; }
+.forecast-big b { display: block; font-size: 24px; color: #ffd97a; line-height: 1.05; }
+.forecast-big span { font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: #a8d8d2; }
+.mod-list { margin: 4px 0 0; padding-left: 18px; }
+.mod-list li { margin: 2px 0; }
+.mod-good { color: #8fe388; font-weight: 700; }
+.mod-bad { color: #ffb08a; font-weight: 700; }
+#battle-log { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.42; color: #d7eae5; }
+#battle-log li:first-child { color: #fff3d6; font-weight: 700; }
+
+#controls-bar {
+  display: flex; gap: 18px; flex-wrap: wrap; padding: 5px 14px 8px;
+  font-size: 12.8px; color: #a8d8d2;
+}
+#controls-bar b { color: #ffd97a; }
+#save-note { margin-left: auto; color: #7fb8ad; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  #layout { flex-wrap: wrap; }
+  #sidebar { width: 840px; max-width: 100%; }
+  #brand { min-width: 0; }
+}
