@@ -1,0 +1,57 @@
+/* SUNSTEP WARDENS shell: sunset panel chrome around a canvas board. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#241631;color:#fff3df;font-family:Georgia,'Times New Roman',serif}
+button{font-family:inherit;cursor:pointer}
+#app{width:1280px;margin:0 auto;padding:10px 12px 12px;background:linear-gradient(180deg,#3a1d4d,#241631 55%,#1a1028)}
+#topbar{display:flex;align-items:center;gap:16px}
+#brand{display:flex;align-items:center;gap:10px;min-width:330px}
+#brandMark{font-size:40px;color:#ffb347;text-shadow:0 0 18px #ff8c42}
+#brand h1{margin:0;font-size:27px;letter-spacing:2px;color:#ffd98a}
+#brand p{margin:0;font-size:13px;font-style:italic;color:#e8c9a8}
+#objectiveBanner{flex:1;text-align:center;background:linear-gradient(90deg,#7a2e35,#a63d2f,#7a2e35);border:2px solid #ffb347;border-radius:10px;padding:8px 12px;font-size:17px;font-weight:bold;box-shadow:0 3px 12px #0008}
+#topButtons{display:flex;gap:6px}
+#topButtons button,#endTurnBtn{background:#4a2a5e;color:#ffe9c4;border:1px solid #c98a4b;border-radius:8px;padding:7px 10px;font-size:14px}
+#topButtons button:hover,#endTurnBtn:hover{background:#653a7d}
+#initiativeStrip{display:flex;gap:5px;align-items:stretch;margin:8px 0;height:50px}
+.initChip{flex:1;min-width:0;border-radius:9px;padding:4px 4px;text-align:center;font-size:11px;line-height:1.3;border:2px solid #0006;opacity:.82;white-space:nowrap;overflow:hidden}
+.initChip b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.initChip.hero{background:linear-gradient(180deg,#2e6f6a,#1f4f4c)}
+.initChip.enemy{background:linear-gradient(180deg,#8c3535,#5e2222)}
+.initChip.active{opacity:1;border-color:#ffd98a;box-shadow:0 0 0 2px #ffb347,0 4px 10px #0009;transform:translateY(-2px)}
+.initChip.done{opacity:.38;filter:grayscale(.7)}
+.initChip.dead{opacity:.25;text-decoration:line-through}
+#stage{display:flex;gap:12px}
+#boardWrap{position:relative;width:940px;height:640px;flex:none}
+#board{display:block;width:940px;height:640px;border-radius:14px;box-shadow:0 10px 34px #000c;cursor:pointer}
+#sidePanel{width:304px;background:linear-gradient(180deg,#38204d,#2a183d);border:1px solid #c98a4b66;border-radius:14px;padding:12px}
+#sidePanel h2{margin:12px 0 6px;font-size:15px;letter-spacing:1.5px;color:#ffd98a;text-transform:uppercase}
+#activeCard{background:#1d1229;border:1px solid #ffb34788;border-radius:10px;padding:10px;font-size:14px;line-height:1.45}
+#activeCard .who{font-size:19px;font-weight:bold}
+.hpBar{height:10px;background:#4a2030;border-radius:5px;overflow:hidden;margin:5px 0}
+.hpFill{height:100%;background:linear-gradient(90deg,#7ed957,#c6e265)}
+#actionButtons{display:flex;flex-direction:column;gap:6px}
+.actionBtn{text-align:left;background:#4a2a5e;color:#fff3df;border:1px solid #c98a4b;border-radius:9px;padding:8px 10px;font-size:14px;line-height:1.3}
+.actionBtn small{display:block;color:#e8c9a8;font-size:12px}
+.actionBtn.selected{background:#a63d2f;border-color:#ffd98a}
+.actionBtn:disabled{opacity:.42;cursor:default}
+#endTurnBtn{width:100%;margin-top:10px;padding:11px;font-size:16px;font-weight:bold;background:linear-gradient(180deg,#c96a2e,#a63d2f)}
+#battleLog{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:#f2ddba;max-height:170px;overflow:hidden}
+#legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:#e8c9a8}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.sw.move{background:#4db8ff}.sw.atk{background:#ff5a4e}.sw.water{background:#2e7fb8}.sw.reed{background:#5d8f3e}
+#forecastCard{position:absolute;right:12px;bottom:12px;width:246px;background:#1d1229ee;border:2px solid #ffd98a;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.42;box-shadow:0 8px 24px #000b;pointer-events:none}
+#forecastCard h3{margin:0 0 3px;font-size:15.5px;color:#ffd98a}
+#forecastCard .big{font-size:20px;font-weight:bold}
+#forecastCard .mod{color:#bfe3ff}
+#forecastCard .bad{color:#ff9d8a}
+#toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#1d1229e6;border:2px solid #ffd98a;border-radius:14px;padding:18px 30px;font-size:30px;font-weight:bold;text-align:center;box-shadow:0 10px 30px #000c}
+#overlay{position:fixed;inset:0;background:#12081ecc;display:flex;align-items:center;justify-content:center;z-index:9}
+#overlay[hidden]{display:none}
+#overlayCard{width:780px;max-height:94vh;overflow:auto;background:linear-gradient(180deg,#3a1d4d,#241631);border:2px solid #ffb347;border-radius:16px;padding:16px 26px;line-height:1.42;font-size:15px}
+#overlayCard h2{margin:0 0 4px;color:#ffd98a;letter-spacing:1px}
+#overlayCard p{margin:5px 0}
+.missionRow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1d1229;border:1px solid #c98a4b66;border-radius:10px;padding:6px 13px;margin:6px 0}
+.missionRow button{background:#a63d2f;color:#fff;border:1px solid #ffd98a;border-radius:8px;padding:8px 16px;font-size:15px}
+.missionRow button:disabled{opacity:.4}
+.stars{color:#ffd94d;font-size:18px;letter-spacing:2px}
+kbd{background:#12081e;border:1px solid #c98a4b;border-radius:4px;padding:0 6px}

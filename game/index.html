@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUNSTEP WARDENS — terrace tactics</title>
+<meta name="description" content="Turn-based tactics on living rice terraces: elevation, floodgates, chain lightning and ledge shoves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='42' r='26' fill='%23ffb347'/%3E%3Crect x='8' y='66' width='84' height='9' rx='4' fill='%237fae4c'/%3E%3Crect x='20' y='79' width='60' height='9' rx='4' fill='%232e8fc7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brandMark">☀</span><div><h1>SUNSTEP WARDENS</h1><p>turn-based tactics on living rice terraces</p></div></div>
+    <div id="objectiveBanner">Objective</div>
+    <div id="topButtons">
+      <button id="missionsBtn" title="Mission select (M)">Missions</button>
+      <button id="helpBtn" title="Help (H)">Help</button>
+      <button id="soundBtn" title="Toggle sound (S)">Sound on</button>
+      <button id="restartBtn" title="Restart mission (R)">Restart</button>
+    </div>
+  </header>
+  <div id="initiativeStrip" aria-label="Turn order"></div>
+  <main id="stage">
+    <section id="boardWrap">
+      <canvas id="board" width="940" height="640"></canvas>
+      <div id="forecastCard" hidden></div>
+      <div id="toast" hidden></div>
+    </section>
+    <aside id="sidePanel">
+      <div id="activeCard"></div>
+      <h2>Actions</h2>
+      <div id="actionButtons"></div>
+      <button id="endTurnBtn">End activation ⏎</button>
+      <h2>Battle log</h2>
+      <ol id="battleLog"></ol>
+      <div id="legend">
+        <span><i class="sw move"></i>move</span><span><i class="sw atk"></i>attack</span>
+        <span><i class="sw water"></i>flooded</span><span><i class="sw reed"></i>reed cover</span>
+        <span>▲0–3 elevation</span>
+      </div>
+    </aside>
+  </main>
+</div>
+<div id="overlay" hidden><div id="overlayCard"></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
